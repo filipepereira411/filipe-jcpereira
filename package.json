@@ -1,0 +1,13 @@
+{
+  "name": "filipe-jcpereira",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VingCard RFID + RádioFilipe FM",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

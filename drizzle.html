@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartões RFID — Filipe-JCPereira</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">Filipe-JCPereira</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="drizzle.html" class="ativo">Cartões RFID</a>
+      <a href="radioreal.html">Rádio FM real</a>
+      <a href="radioirreal.html">Rádio irreal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero pequeno">
+      <h1>Cartões RFID <span class="acento">VingCard</span></h1>
+      <p class="sub">Registo e consulta de cartões de quarto. Guarda no servidor (<code>/api/rfid</code>) ou localmente se o servidor não estiver acessível.</p>
+      <p><span class="led" id="led-api"></span> <span id="estado-api">A ligar…</span></p>
+    </section>
+
+    <section class="painel">
+      <h2>Novo cartão</h2>
+      <form id="form-cartao" class="form-grelha">
+        <label>UID do cartão
+          <input name="uid" required placeholder="04:A2:9B:1F:XX:XX" pattern="[0-9A-Fa-f:]{8,24}">
+        </label>
+        <label>Hóspede
+          <input name="hospede" required placeholder="Nome do hóspede">
+        </label>
+        <label>Quarto
+          <input name="quarto" required placeholder="101" inputmode="numeric">
+        </label>
+        <label>Validade
+          <input name="validade" type="date" required>
+        </label>
+        <button type="submit">Emitir cartão</button>
+      </form>
+    </section>
+
+    <section class="painel">
+      <h2>Cartões emitidos <span class="contador" id="contador"></span></h2>
+      <div class="tabela-envolvente">
+        <table id="tabela-cartoes">
+          <thead>
+            <tr><th>UID</th><th>Hóspede</th><th>Quarto</th><th>Validade</th><th>Estado</th><th></th></tr>
+          </thead>
+          <tbody><!-- preenchido por js/main.js --></tbody>
+        </table>
+      </div>
+      <p class="nota" id="nota-vazio">Sem cartões registados.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Filipe Pereira — projeto Filipe-JCPereira</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/drizzle.js" defer></script>
+</body>
+</html>

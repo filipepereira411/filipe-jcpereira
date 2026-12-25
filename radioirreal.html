@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RádioFilipe irreal — Filipe-JCPereira</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">Filipe-JCPereira</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="drizzle.html">Cartões RFID</a>
+      <a href="radioreal.html">Rádio FM real</a>
+      <a href="radioirreal.html" class="ativo">Rádio irreal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero pequeno">
+      <h1>RádioFilipe <span class="acento">irreal</span></h1>
+      <p class="sub">Rádio imaginária: música gerada no navegador, sem stream nem FM — puro Web Audio.</p>
+    </section>
+
+    <section class="painel">
+      <div class="radio-caixa">
+        <div class="dial">
+          <span class="freq" id="freq-irreal">87.6</span><span class="mhz">MHz FM</span>
+        </div>
+        <p class="estado-radio" id="estacao-atual">Estação: parado</p>
+        <canvas id="visualizador" width="640" height="120" aria-label="visualizador de áudio"></canvas>
+        <div class="botoes-linha">
+          <button type="button" id="btn-tocar">▶ Tocar</button>
+          <button type="button" id="btn-estacao">Mudar estação</button>
+          <button type="button" id="btn-sintonizar">Sintonizar…</button>
+        </div>
+        <p class="nota">Arrasta o dial ou usa as setas ←/→ para mudar de frequência. Cada estação tem carácter próprio.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Filipe Pereira — projeto Filipe-JCPereira</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/radioirreal.js" defer></script>
+</body>
+</html>

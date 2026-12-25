@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filipe-JCPereira — VingCard &amp; RádioFilipe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">Filipe-JCPereira</div>
+    <nav>
+      <a href="index.html" class="ativo">Início</a>
+      <a href="drizzle.html">Cartões RFID</a>
+      <a href="radioreal.html">Rádio FM real</a>
+      <a href="radioirreal.html">Rádio irreal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>VingCard <span class="acento">&amp;</span> RádioFilipe</h1>
+      <p class="sub">Cartões RFID de quarto + estação de rádio com frequência FM — tudo no mesmo painel.</p>
+    </section>
+
+    <section class="grelha">
+      <a class="cartao cartao-rfid" href="drizzle.html">
+        <h2>Cartões RFID</h2>
+        <p>Gestão de cartões tipo VingCard: UID, hóspede, quarto e validade.</p>
+        <span class="seta">Abrir →</span>
+      </a>
+
+      <a class="cartao cartao-radio" href="radioreal.html">
+        <h2>RádioFilipe FM — real</h2>
+        <p>Receção real: liga ao stream de FM pelo IP deste PC na rede local.</p>
+        <span class="seta">Sintonizar →</span>
+      </a>
+
+      <a class="cartao cartao-irreal" href="radioirreal.html">
+        <h2>RádioFilipe — irreal</h2>
+        <p>Rádio imaginária gerada no navegador: dial, estações e visualizador.</p>
+        <span class="seta">Ouvir →</span>
+      </a>
+    </section>
+
+    <section class="info">
+      <h2>IP deste PC (para a rádio real)</h2>
+      <ul id="lista-ips">
+        <li><strong>Wi-Fi (LAN):</strong> 192.168.1.88</li>
+        <li><strong>Tailscale:</strong> 100.102.50.80</li>
+      </ul>
+      <p class="nota">Frequência da RádioFilipe: <strong>87.6 FM</strong> (ajustável em <code>server.js</code>).</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Filipe Pereira — projeto Filipe-JCPereira</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RádioFilipe FM (real) — Filipe-JCPereira</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">Filipe-JCPereira</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="drizzle.html">Cartões RFID</a>
+      <a href="radioreal.html" class="ativo">Rádio FM real</a>
+      <a href="radioirreal.html">Rádio irreal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero pequeno">
+      <h1>RádioFilipe <span class="acento">87.6 FM</span> — real</h1>
+      <p class="sub">A receção FM acontece neste PC. Esta página sintoniza o stream pela rede local usando o IP do PC.</p>
+    </section>
+
+    <section class="painel">
+      <h2>Sintonia</h2>
+      <form id="form-sintonia" class="form-grelha">
+        <label>IP do PC (servidor de FM)
+          <input name="ip" id="input-ip" value="192.168.1.88" required>
+        </label>
+        <label>Porta
+          <input name="porta" id="input-porta" value="3000" inputmode="numeric" required>
+        </label>
+        <label>URL do stream
+          <input name="stream" id="input-stream" value="http://192.168.1.88:3000/stream" required>
+        </label>
+        <button type="submit">Ligar</button>
+      </form>
+
+      <div class="radio-caixa">
+        <div class="dial">
+          <span class="freq" id="freq-atual">87.6</span><span class="mhz">MHz FM</span>
+        </div>
+        <audio id="audio-fm" controls preload="none"></audio>
+        <p class="estado-radio" id="estado-radio">Desligado — escolhe o IP e carrega em Ligar.</p>
+        <div class="botoes-linha">
+          <button type="button" id="btn-parar">Parar</button>
+          <button type="button" id="btn-refresh">Atualizar estado</button>
+        </div>
+      </div>
+
+      <p class="nota">IPs deste PC: <strong>192.168.1.88</strong> (Wi-Fi/LAN) · <strong>100.102.50.80</strong> (Tailscale).<br>
+      O endpoint <code>/stream</code> do <code>server.js</code> envia áudio FM quando existe <code>stream.mp3</code> na pasta ou a variável <code>FM_STREAM_URL</code> aponta para um tuner (ex.: SDR) neste PC.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Filipe Pereira — projeto Filipe-JCPereira</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/radioreal.js" defer></script>
+</body>
+</html>
