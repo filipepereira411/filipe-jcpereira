@@ -50,9 +50,10 @@
       const ativo = (!c.validade || c.validade >= hoje);
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><code>${RFID.escapeHtml(c.uid)}</code></td>
+        <td>${c.uid ? `<code>${RFID.escapeHtml(c.uid)}</code>` : "— (móvel)"}</td>
         <td>${RFID.escapeHtml(c.hospede)}</td>
         <td>${RFID.escapeHtml(c.quarto)}</td>
+        <td>${RFID.escapeHtml(c.telefone || "—")}</td>
         <td>${RFID.escapeHtml(RFID.formatoData(c.validade))}</td>
         <td><span style="color:${ativo ? "var(--verde)" : "var(--vermelho)"}">${ativo ? "Ativo" : "Expirado"}</span></td>
         <td><button class="perigo" data-remover="${i}">Remover</button></td>`;
@@ -73,6 +74,16 @@
     cartoes.splice(Number(botao.dataset.remover), 1);
     await persistir();
     renderizar();
+  });
+  document.getElementById("form-procurar").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const procura = RFID.normalizarTelefone(new FormData(e.target).get("telefone"));
+    const encontrados = cartoes.filter((c) => RFID.normalizarTelefone(c.telefone) === procura);
+    const out = document.getElementById("resultado-procura");
+    out.hidden = false;
+    out.innerHTML = encontrados.length
+      ? encontrados.map((c) => `${RFID.escapeHtml(c.hospede)} — quarto <strong>${RFID.escapeHtml(c.quarto)}</strong>${c.uid ? ` · UID <code>${RFID.escapeHtml(c.uid)}</code>` : " · chave móvel"}`).join("<br>")
+      : "Nenhum cartão associado a este número de telefone.";
   });
   carregar();
 })();

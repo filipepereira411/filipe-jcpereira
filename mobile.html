@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VingCard Mobile — Filipe-JCPereira</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">Filipe-JCPereira</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="drizzle.html">Cartões RFID</a>
+      <a href="mobile.html" class="ativo">Mobile</a>
+      <a href="radioreal.html">Rádio FM real</a>
+      <a href="radioirreal.html">Rádio irreal</a>
+    </nav>
+  </header>
+
+  <main class="mobile">
+    <section class="hero pequeno">
+      <h1>VingCard <span class="acento">Mobile</span></h1>
+      <p class="sub">Chave móvel sem cartão físico: basta o número de telefone para ver o quarto e a validade do acesso.</p>
+    </section>
+
+    <section class="painel">
+      <form id="form-telefone" class="form-grelha">
+        <label>Número de telefone
+          <input name="telefone" type="tel" autocomplete="tel" inputmode="tel" value="+351 920837083" placeholder="+351 912 345 678" required>
+        </label>
+        <button type="submit">Verificar chave</button>
+      </form>
+      <div id="chave-resultado" class="chave-resultado" hidden></div>
+      <p class="nota" id="chave-estado"></p>
+    </section>
+
+    <section class="painel">
+      <h2>RádioFilipe no telemóvel</h2>
+      <p class="sub">Ouvir a rádio real ou a irreal a partir do telemóvel.</p>
+      <div class="botoes-linha">
+        <a class="botao-link" href="radioreal.html">Rádio FM real →</a>
+        <a class="botao-link" href="radioirreal.html">Rádio irreal →</a>
+      </div>
+    </section>
+
+    <p class="nota">Consulta feita aos cartões registados neste projeto. Confirmação por SMS ou ligação direta à plataforma VingCard (ASSA ABLOY) requer um backend com credenciais do fornecedor.</p>
+  </main>
+
+  <footer>
+    <p>© Filipe Pereira — projeto Filipe-JCPereira</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile.js" defer></script>
+</body>
+</html>

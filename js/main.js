@@ -13,6 +13,9 @@ window.RFID = {
       { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
     ));
   },
+  normalizarTelefone(tel) {
+    return String(tel || "").replace(/\D/g, "");
+  },
   formatoData(iso) {
     if (!iso) return "—";
     return iso.slice(0, 10);

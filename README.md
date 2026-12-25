@@ -4,7 +4,8 @@ Projeto de **Filipe Pereira**: cartões RFID tipo VingCard + estação **RádioF
 
 ## Páginas
 - `index.html` — entrada e ligações
-- `drizzle.html` — gestão de cartões RFID (UID, hóspede, quarto, validade)
+- `drizzle.html` — gestão de acessos VingCard (UID **opcional** — sem cartão físico basta telefone, hóspede, quarto e validade)
+- `mobile.html` — chave móvel por número de telefone (sem cartão físico)
 - `radioreal.html` — rádio real: receção FM neste PC e stream pelo IP local
 - `radioirreal.html` — rádio imaginária gerada por Web Audio
 
