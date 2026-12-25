@@ -19,12 +19,22 @@ Abre http://localhost:3000. Para usar outro IP/porta: `$env:PORT=8080`.
 IPs deste PC: **192.168.1.88** (Wi-Fi/LAN) e **100.102.50.80** (Tailscale).
 Frequência predefinida: `87.6 FM` (`$env:FM_FREQUENCIA="87.6"`).
 
-O browser não capta FM diretamente — a captura acontece no PC (tuner/SDR, ex.: SDR++ com saída de áudio ou URL de stream).
-Depois expõe o áudio em `/stream` de uma de duas formas:
-- `$env:FM_STREAM_URL="http://127.0.0.1:xxxx/stream"` (proxy para o tuner local)
-- ou coloca `stream.mp3` na pasta do projeto
+O browser não capta ondas FM diretamente — a captura acontece no PC com um **tuner FM real** (RTL-SDR / dongle DVB-T com driver Zadig).
+Depois o `server.js` expõe o áudio em `/stream` por uma destas formas:
 
-Em `radioreal.html`, indica o IP do PC e carrega em **Ligar**.
+1. **Tuner RTL-SDR real (recomendado)** — instalar `rtl_fm` e `ffmpeg`:
+   ```powershell
+   $env:FM_FREQUENCIA="87.6"; $env:FM_TUNER="1"; node server.js
+   ```
+   O servidor lança `rtl_fm -f 87.6M -M wbfm` e converte para MP3 em `/stream`.
+2. **Software de FM no PC** (ex.: SDR++ a emitir stream local):
+   ```powershell
+   $env:FM_STREAM_URL="http://127.0.0.1:<porta>/stream"; node server.js
+   ```
+3. **Ficheiro de áudio** `stream.mp3` na pasta do projeto (para testar sem tuner).
+
+Em `radioreal.html`, aceita qualquer URL: o IP deste PC (`http://192.168.1.88:3000/stream`) ou uma rádio online.
+`/api/radio` indica se há fonte FM real ativa (`real: true/false`).
 
 ## Cartões RFID
 `GET /api/rfid` e `POST /api/rfid` guardam em `data/cartoes.json`.

@@ -20,22 +20,23 @@
   <main>
     <section class="hero pequeno">
       <h1>RádioFilipe <span class="acento">87.6 FM</span> — real</h1>
-      <p class="sub">A receção FM acontece neste PC. Esta página sintoniza o stream pela rede local usando o IP do PC.</p>
+      <p class="sub">Aceita <strong>qualquer URL de stream</strong>: um IP deste PC com tuner FM, ou uma rádio online (Icecast/Shoutcast/MP3).</p>
     </section>
 
     <section class="painel">
       <h2>Sintonia</h2>
       <form id="form-sintonia" class="form-grelha">
-        <label>IP do PC (servidor de FM)
-          <input name="ip" id="input-ip" value="192.168.1.88" required>
+        <label>URL do stream (qualquer IP ou rádio online)
+          <input name="stream" id="input-stream" value="http://192.168.1.88:3000/stream" placeholder="https://exemplo.pt/radio.mp3" required>
+        </label>
+        <label>IP do PC (opcional)
+          <input name="ip" id="input-ip" value="192.168.1.88">
         </label>
         <label>Porta
-          <input name="porta" id="input-porta" value="3000" inputmode="numeric" required>
-        </label>
-        <label>URL do stream
-          <input name="stream" id="input-stream" value="http://192.168.1.88:3000/stream" required>
+          <input name="porta" id="input-porta" value="3000" inputmode="numeric">
         </label>
         <button type="submit">Ligar</button>
+        <button type="button" id="btn-ip" class="secundario">Gerar URL do IP</button>
       </form>
 
       <div class="radio-caixa">
@@ -43,15 +44,15 @@
           <span class="freq" id="freq-atual">87.6</span><span class="mhz">MHz FM</span>
         </div>
         <audio id="audio-fm" controls preload="none"></audio>
-        <p class="estado-radio" id="estado-radio">Desligado — escolhe o IP e carrega em Ligar.</p>
+        <p class="estado-radio" id="estado-radio">Desligado — cola uma URL e carrega em Ligar.</p>
         <div class="botoes-linha">
-          <button type="button" id="btn-parar">Parar</button>
-          <button type="button" id="btn-refresh">Atualizar estado</button>
+          <button type="button" id="btn-parar" class="secundario">Parar</button>
+          <button type="button" id="btn-refresh" class="secundario">Atualizar estado</button>
         </div>
       </div>
 
-      <p class="nota">IPs deste PC: <strong>192.168.1.88</strong> (Wi-Fi/LAN) · <strong>100.102.50.80</strong> (Tailscale).<br>
-      O endpoint <code>/stream</code> do <code>server.js</code> envia áudio FM quando existe <code>stream.mp3</code> na pasta ou a variável <code>FM_STREAM_URL</code> aponta para um tuner (ex.: SDR) neste PC.</p>
+      <p class="nota">Exemplos: <code>http://192.168.1.88:3000/stream</code> (FM captada neste PC via <code>server.js</code> + tuner/SDR ou <code>stream.mp3</code>) · <code>https://servidor.exemplo.pt/radio</code> (rádio online).<br>
+      IPs deste PC: <strong>192.168.1.88</strong> (Wi-Fi/LAN) · <strong>100.102.50.80</strong> (Tailscale). O browser não capta FM diretamente — precisa de um stream.</p>
     </section>
   </main>
 
